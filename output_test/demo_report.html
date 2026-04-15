@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>检验标本溶血风险分析报告</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+               background-color: #f5f7fa; color: #333; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                   color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; }
+        .header h1 { font-size: 2em; margin-bottom: 10px; }
+        .header .meta { opacity: 0.9; font-size: 0.9em; }
+        .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .card h3 { color: #667eea; font-size: 0.9em; text-transform: uppercase; margin-bottom: 10px; }
+        .card .value { font-size: 2em; font-weight: bold; color: #333; }
+        .card .value.high-risk { color: #e74c3c; }
+        .card .value.medium-risk { color: #f39c12; }
+        .card .value.low-risk { color: #27ae60; }
+        .section { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .section h2 { color: #667eea; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f0f0f0; }
+        .chart-container { text-align: center; margin: 20px 0; }
+        .chart-container img { max-width: 100%; height: auto; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background-color: #f8f9fa; color: #667eea; font-weight: 600; }
+        tr:hover { background-color: #f8f9fa; }
+        .risk-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.85em; font-weight: bold; }
+        .risk-badge.high { background: #ffeaea; color: #e74c3c; }
+        .risk-badge.medium { background: #fff4e6; color: #f39c12; }
+        .risk-badge.low { background: #eafaf1; color: #27ae60; }
+        .specimen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; }
+        .specimen-card { border: 1px solid #eee; border-radius: 10px; padding: 15px; background: #fafafa; }
+        .specimen-card h4 { color: #667eea; margin-bottom: 10px; }
+        .specimen-card .charts { display: grid; gap: 10px; }
+        .specimen-card .charts img { width: 100%; height: auto; }
+        .footer { text-align: center; padding: 20px; color: #999; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>检验标本物流振动频谱溶血风险分析报告</h1>
+            <div class="meta">生成时间: 2026-04-15 08:37:01</div>
+        </div>
+
+        <div class="summary-cards">
+            <div class="card">
+                <h3>总标本数</h3>
+                <div class="value">20</div>
+            </div>
+            <div class="card">
+                <h3>高风险标本</h3>
+                <div class="value high-risk">8</div>
+            </div>
+            <div class="card">
+                <h3>中风险标本</h3>
+                <div class="value medium-risk">0</div>
+            </div>
+            <div class="card">
+                <h3>平均溶血概率</h3>
+                <div class="value">40.01%</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>溶血风险分布</h2>
+            <div class="chart-container">
+                <img src="data:image/png;base64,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" alt="风险分布">
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>高风险标本清单</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>标本ID</th>
+                        <th>溶血概率</th>
+                        <th>漂移事件数</th>
+                        <th>风险等级</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>RISK_00002</td>
+                        <td>100.00%</td>
+                        <td>0</td>
+                        <td><span class="risk-badge high">高危</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>RISK_00004</td>
+                        <td>100.00%</td>
+                        <td>0</td>
+                        <td><span class="risk-badge high">高危</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>RISK_00001</td>
+                        <td>100.00%</td>
+                        <td>0</td>
+                        <td><span class="risk-badge high">高危</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>RISK_00005</td>
+                        <td>100.00%</td>
+                        <td>0</td>
+                        <td><span class="risk-badge high">高危</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>RISK_00006</td>
+                        <td>100.00%</td>
+                        <td>0</td>
+                        <td><span class="risk-badge high">高危</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>RISK_00003</td>
+                        <td>99.94%</td>
+                        <td>0</td>
+                        <td><span class="risk-badge high">高危</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>RISK_00010</td>
+                        <td>98.38%</td>
+                        <td>0</td>
+                        <td><span class="risk-badge high">高危</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>RISK_00007</td>
+                        <td>94.03%</td>
+                        <td>0</td>
+                        <td><span class="risk-badge high">高危</span></td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>标本详细分析</h2>
+            <div class="specimen-grid">
+
+                <div class="specimen-card">
+                    <h4>SPEC_00001 <span class="risk-badge low">0.90%</span></h4>
+                    <div class="charts">
+                        <img src="data:image/png;base64,output_images\SPEC_00001_timeseries.png" alt="时序图">
+                        <img src="data:image/png;base64,output_images\SPEC_00001_spc.png" alt="SPC控制图">
+                        <img src="data:image/png;base64,output_images\SPEC_00001_heatmap.png" alt="频谱热力图">
+                    </div>
+                </div>
+
+                <div class="specimen-card">
+                    <h4>SPEC_00002 <span class="risk-badge low">0.00%</span></h4>
+                    <div class="charts">
+                        <img src="data:image/png;base64,output_images\SPEC_00002_timeseries.png" alt="时序图">
+                        <img src="data:image/png;base64,output_images\SPEC_00002_spc.png" alt="SPC控制图">
+                        <img src="data:image/png;base64,output_images\SPEC_00002_heatmap.png" alt="频谱热力图">
+                    </div>
+                </div>
+
+                <div class="specimen-card">
+                    <h4>SPEC_00003 <span class="risk-badge low">0.00%</span></h4>
+                    <div class="charts">
+                        <img src="data:image/png;base64,output_images\SPEC_00003_timeseries.png" alt="时序图">
+                        <img src="data:image/png;base64,output_images\SPEC_00003_spc.png" alt="SPC控制图">
+                        <img src="data:image/png;base64,output_images\SPEC_00003_heatmap.png" alt="频谱热力图">
+                    </div>
+                </div>
+
+                <div class="specimen-card">
+                    <h4>SPEC_00004 <span class="risk-badge low">0.00%</span></h4>
+                    <div class="charts">
+                        <img src="data:image/png;base64,output_images\SPEC_00004_timeseries.png" alt="时序图">
+                        <img src="data:image/png;base64,output_images\SPEC_00004_spc.png" alt="SPC控制图">
+                        <img src="data:image/png;base64,output_images\SPEC_00004_heatmap.png" alt="频谱热力图">
+                    </div>
+                </div>
+
+                <div class="specimen-card">
+                    <h4>SPEC_00005 <span class="risk-badge low">0.00%</span></h4>
+                    <div class="charts">
+                        <img src="data:image/png;base64,output_images\SPEC_00005_timeseries.png" alt="时序图">
+                        <img src="data:image/png;base64,output_images\SPEC_00005_spc.png" alt="SPC控制图">
+                        <img src="data:image/png;base64,output_images\SPEC_00005_heatmap.png" alt="频谱热力图">
+                    </div>
+                </div>
+
+                <div class="specimen-card">
+                    <h4>SPEC_00006 <span class="risk-badge low">0.00%</span></h4>
+                    <div class="charts">
+                        <img src="data:image/png;base64,output_images\SPEC_00006_timeseries.png" alt="时序图">
+                        <img src="data:image/png;base64,output_images\SPEC_00006_spc.png" alt="SPC控制图">
+                        <img src="data:image/png;base64,output_images\SPEC_00006_heatmap.png" alt="频谱热力图">
+                    </div>
+                </div>
+
+                <div class="specimen-card">
+                    <h4>SPEC_00007 <span class="risk-badge low">0.00%</span></h4>
+                    <div class="charts">
+                        <img src="data:image/png;base64,output_images\SPEC_00007_timeseries.png" alt="时序图">
+                        <img src="data:image/png;base64,output_images\SPEC_00007_spc.png" alt="SPC控制图">
+                        <img src="data:image/png;base64,output_images\SPEC_00007_heatmap.png" alt="频谱热力图">
+                    </div>
+                </div>
+
+                <div class="specimen-card">
+                    <h4>SPEC_00008 <span class="risk-badge low">0.00%</span></h4>
+                    <div class="charts">
+                        <img src="data:image/png;base64,output_images\SPEC_00008_timeseries.png" alt="时序图">
+                        <img src="data:image/png;base64,output_images\SPEC_00008_spc.png" alt="SPC控制图">
+                        <img src="data:image/png;base64,output_images\SPEC_00008_heatmap.png" alt="频谱热力图">
+                    </div>
+                </div>
+
+                <div class="specimen-card">
+                    <h4>SPEC_00009 <span class="risk-badge low">0.00%</span></h4>
+                    <div class="charts">
+                        <img src="data:image/png;base64,output_images\SPEC_00009_timeseries.png" alt="时序图">
+                        <img src="data:image/png;base64,output_images\SPEC_00009_spc.png" alt="SPC控制图">
+                        <img src="data:image/png;base64,output_images\SPEC_00009_heatmap.png" alt="频谱热力图">
+                    </div>
+                </div>
+
+                <div class="specimen-card">
+                    <h4>SPEC_00010 <span class="risk-badge low">0.49%</span></h4>
+                    <div class="charts">
+                        <img src="data:image/png;base64,output_images\SPEC_00010_timeseries.png" alt="时序图">
+                        <img src="data:image/png;base64,output_images\SPEC_00010_spc.png" alt="SPC控制图">
+                        <img src="data:image/png;base64,output_images\SPEC_00010_heatmap.png" alt="频谱热力图">
+                    </div>
+                </div>
+
+                <div class="specimen-card">
+                    <h4>RISK_00001 <span class="risk-badge high">100.00%</span></h4>
+                    <div class="charts">
+                        <img src="data:image/png;base64,output_images\RISK_00001_timeseries.png" alt="时序图">
+                        <img src="data:image/png;base64,output_images\RISK_00001_spc.png" alt="SPC控制图">
+                        <img src="data:image/png;base64,output_images\RISK_00001_heatmap.png" alt="频谱热力图">
+                        <img src="data:image/png;base64,output_images\RISK_00001_radar.png" alt="归因雷达图">
+                    </div>
+                </div>
+
+                <div class="specimen-card">
+                    <h4>RISK_00002 <span class="risk-badge high">100.00%</span></h4>
+                    <div class="charts">
+                        <img src="data:image/png;base64,output_images\RISK_00002_timeseries.png" alt="时序图">
+                        <img src="data:image/png;base64,output_images\RISK_00002_spc.png" alt="SPC控制图">
+                        <img src="data:image/png;base64,output_images\RISK_00002_heatmap.png" alt="频谱热力图">
+                        <img src="data:image/png;base64,output_images\RISK_00002_radar.png" alt="归因雷达图">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>检验标本物流振动频谱溶血预测系统 | 由AI辅助分析生成</p>
+        </div>
+    </div>
+</body>
+</html>

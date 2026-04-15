@@ -1,0 +1,39 @@
+# 检验标本物流振动频谱溶血预测系统配置文件
+
+# 振动数据生成参数
+data_generation:
+  sampling_rate: 1000  # Hz
+  duration: 10  # 秒
+  normal_amplitude: 0.5  # 正常振幅 (mm)
+  abnormal_amplitude_threshold: 2.0  # 异常振幅阈值 (mm)
+  hemolysis_duration_threshold: 3.0  # 溶血持续时间阈值 (秒)
+
+# FFT分析参数
+fft:
+  window_size: 256  # 滚动窗口大小
+  overlap_ratio: 0.5  # 窗口重叠率
+  frequency_bands:
+    low: [0, 10]  # 低频带 Hz
+    mid: [10, 50]  # 中频带 Hz
+    high: [50, 200]  # 高频带 Hz
+
+# SPC控制图参数
+spc:
+  control_limit_sigma: 3  # 控制限倍数 (σ)
+  trend_length: 7  # 趋势检测连续点数
+  window_size: 20  # SPC分析窗口大小
+
+# 溶血预测参数
+prediction:
+  probability_threshold: 0.6  # 溶血概率阈值
+  model_type: "logistic_regression"  # 模型类型
+
+# 报告参数
+report:
+  output_dir: "output"  # 报告输出目录
+  template: "templates/report.html"  # 报告模板路径
+
+# 日志参数
+logging:
+  level: "INFO"  # 日志级别
+  file: "logs/analysis.log"  # 日志文件路径

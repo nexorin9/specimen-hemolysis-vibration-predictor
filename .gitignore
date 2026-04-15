@@ -1,0 +1,49 @@
+# Python
+.env
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Testing
+.pytest_cache/
+.coverage
+coverage/
+htmlcov/
+
+# Logs & Data
+logs/
+*.log
+data/*.csv
+data/*.json
+!data/.gitkeep
+output/
+*.tmp
+*.temp
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Machine learning models (keep config, not pkl)
+data/*.pkl
+data/*.joblib
+!data/.gitkeep
+
+# Round metadata (do not publish)
+score.json
+task.json
+progress.txt
